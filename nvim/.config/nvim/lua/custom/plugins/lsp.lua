@@ -89,6 +89,9 @@ return {
 		-- local lspconfig = require("lspconfig")
 
 		local servers = {
+			tinymist = {
+				manual_install = true,
+			},
 			gopls = {
 				settings = {
 					gopls = {
@@ -226,14 +229,15 @@ return {
 				enable = false,
 				manual_install = true,
 			},
-			-- basedpyright = {
-			-- 	enable = false,
-			-- 	config = {
-			-- 		analysis = {
-			-- 			typeCheckingMode = "standard",
-			-- 		},
-			-- 	},
-			-- },
+			basedpyright = {
+				enable = true,
+				manual_install = true,
+				config = {
+					analysis = {
+						typeCheckingMode = "standard",
+					},
+				},
+			},
 		}
 
 		if use_csharp_ls then
@@ -256,7 +260,6 @@ return {
 			"stylua",
 			"lua_ls",
 			"vtsls",
-			"angular-language-server",
 			-- OmniSharp: use `scoop install omnisharp`, not Mason.
 			-- "tailwind-language-server",
 		}
@@ -417,6 +420,13 @@ return {
 					"gT",
 					command = vim.lsp.buf.type_definition,
 					desc = "view type definition",
+					opts = opts,
+				})
+
+				nmap({
+					"gi",
+					command = vim.lsp.buf.implementation,
+					desc = "view implementation",
 					opts = opts,
 				})
 

@@ -43,19 +43,6 @@ export SDKMAN_DIR="$HOME/.sdkman"
 # opam configuration
 [[ ! -r "$HOME/.opam/opam-init/init.zsh" ]] || source "$HOME/.opam/opam-init/init.zsh"  > /dev/null 2> /dev/null
 
-# >>> mamba initialize >>>
-# !! Contents within this block are managed by 'mamba shell init' !!
-# export MAMBA_EXE='/home/lusedou/conda/bin/mamba';
-# export MAMBA_ROOT_PREFIX='/home/lusedou/conda';
-# __mamba_setup="$("$MAMBA_EXE" shell hook --shell zsh --root-prefix "$MAMBA_ROOT_PREFIX" 2> /dev/null)"
-# if [ $? -eq 0 ]; then
-#     eval "$__mamba_setup"
-# else
-#     alias mamba="$MAMBA_EXE"  # Fallback on help from mamba activate
-# fi
-# unset __mamba_setup
-# <<< mamba initialize <<<
-
 ## [Completion]
 ## Completion scripts setup. Remove the following line to uninstall
 [[ -f /home/lusedou/.dart-cli-completion/zsh-config.zsh ]] && . /home/lusedou/.dart-cli-completion/zsh-config.zsh || true
@@ -63,7 +50,7 @@ export SDKMAN_DIR="$HOME/.sdkman"
 
 
 # The next line updates PATH for the Google Cloud SDK.
-if [ -f '/home/lusedou/belity/gl/google-cloud-sdk/path.zsh.inc' ]; then . '/home/lusedou/belity/gl/google-cloud-sdk/path.zsh.inc'; fi
+# if [ -f '/home/lusedou/belity/gl/google-cloud-sdk/path.zsh.inc' ]; then . '/home/lusedou/belity/gl/google-cloud-sdk/path.zsh.inc'; fi
 
 # The next line enables shell command completion for gcloud.
-if [ -f '/home/lusedou/belity/gl/google-cloud-sdk/completion.zsh.inc' ]; then . '/home/lusedou/belity/gl/google-cloud-sdk/completion.zsh.inc'; fi
+# if [ -f '/home/lusedou/belity/gl/google-cloud-sdk/completion.zsh.inc' ]; then . '/home/lusedou/belity/gl/google-cloud-sdk/completion.zsh.inc'; fi

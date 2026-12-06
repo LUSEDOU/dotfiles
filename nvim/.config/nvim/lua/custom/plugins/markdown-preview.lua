@@ -11,6 +11,6 @@ return {
     { '<leader>mps', '<cmd>MarkdownPreviewStop<cr>',   desc = 'Markdown Preview Stop' },
   },
   init = function()
-    vim.g.mkdp_browser = 'surf'
+    vim.g.mkdp_browser = 'librewolf'
   end,
 }
