@@ -14,6 +14,14 @@ return {
 			mode = "",
 			desc = "Format buffer",
 		},
+		{
+			"<leader>cf",
+			function()
+				require("conform").format({ async = true, lsp_format = "fallback" })
+			end,
+			mode = "",
+			desc = "Format buffer",
+		},
 	},
 	config = function(_)
 		local ft = {
@@ -23,6 +31,13 @@ return {
 			python = "black",
 			javascript = { { "prettier", "prettierd" } },
 			-- yaml = { "yamlls", "prettierd" },
+		}
+
+		-- Formatters resolved from the active project/environment (e.g. opam switch),
+		-- so Mason should not try to install or shadow them.
+		local external_ft = {
+			ocaml = { "ocamlformat" },
+			ocamlinterface = { "ocamlformat" },
 		}
 
 		local function flatten(table)
@@ -57,10 +72,23 @@ return {
 
 		local conform = require("conform")
 
+		conform.setup({
+			format_on_save = function(bufnr)
+				local buf_ft = vim.bo[bufnr].filetype
+				if buf_ft == "ocaml" or buf_ft == "ocamlinterface" then
+					return { timeout_ms = 1000, lsp_format = "fallback" }
+				end
+			end,
+		})
+
 		for fit, tools in pairs(ft) do
 			---@type string[]|table
 			local tool = type(tools) == "string" and { tools } or tools
 			conform.formatters_by_ft[fit] = tool
+		end
+
+		for fit, tools in pairs(external_ft) do
+			conform.formatters_by_ft[fit] = tools
 		end
 
 	end,

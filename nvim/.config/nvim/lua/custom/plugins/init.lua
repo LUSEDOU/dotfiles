@@ -68,6 +68,7 @@ return {
 	{ import = "custom.plugins.ocaml" },
 	{ import = "custom.plugins.oil" },
 	{ import = "custom.plugins.omnisharp" },
+	{ import = "custom.plugins.overseer" },
 	{ import = "custom.plugins.rest" },
 	{ import = "custom.plugins.roslyn" },
 	{ import = "custom.plugins.scala" },

@@ -128,22 +128,21 @@ return {
 			ocamllsp = {
 				manual_install = true,
 				settings = {
+					extendedHover = { enable = true },
 					codelens = { enable = true },
-					inlayHints = { enable = true },
-				},
-
-				filetypes = {
-					"ocaml",
-					"ocaml.interface",
-					"ocaml.menhir",
-					"ocaml.cram",
+					duneDiagnostics = { enable = true },
+					inlayHints = {
+						enable = true,
+						hintPatternVariables = true,
+						hintLetBindings = true,
+						hintFunctionParams = true,
+					},
+					syntaxDocumentation = { enable = true },
+					merlinJumpCodeActions = { enable = true },
 				},
 				server_capabilities = {
 					semanticTokensProvider = false,
 				},
-				get_language_id = function(_, ftype)
-					return ftype
-				end,
 			},
 			--- TypeScript / JavaScript (Deno projects are skipped by upstream `root_dir` logic).
 			vtsls = {},
@@ -313,8 +312,18 @@ return {
 					settings = {}
 				end
 
-				-- if client.supports_method("textDocument/inlayHint") then
-				-- end
+				if client.name == "ocamllsp" then
+					if client:supports_method("textDocument/inlayHint") then
+						vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+					end
+					if client:supports_method("textDocument/codeLens") then
+						if vim.lsp.codelens and vim.lsp.codelens.enable then
+							pcall(vim.lsp.codelens.enable, true, { bufnr = bufnr })
+						elseif vim.lsp.codelens and vim.lsp.codelens.refresh then
+							pcall(vim.lsp.codelens.refresh, { bufnr = bufnr })
+						end
+					end
+				end
 
 				local kmap = require("lusedou.keymaps")
 				local nmap = kmap.nmap
