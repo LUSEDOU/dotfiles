@@ -4,6 +4,24 @@
 --- On Windows, `tree-sitter build` may pick `cl.exe` (MSVC). If that fails or `-I` is broken,
 --- set CC/CXX to MinGW or Clang when they are on PATH (nvim-treesitter `main` ignores the old
 --- `require("nvim-treesitter.install").compilers` API).
+---
+--- Tarball extraction uses `curl` + `tar` (no `prefer_git` on `main`). Scoop's GNU tar often
+--- crashes (exit status 5); prepend System32 so Neovim picks Windows bsdtar instead.
+local function ensure_treesitter_install_env()
+	if vim.fn.has("win32") ~= 1 then
+		return
+	end
+	local system32 = vim.fs.normalize(vim.fn.expand("$WINDIR/System32"))
+	if vim.fn.executable(system32 .. "/tar.exe") ~= 1 then
+		return
+	end
+	local sep = ";"
+	local path = vim.env.PATH or ""
+	if not vim.startswith(path, system32 .. sep) then
+		vim.env.PATH = system32 .. sep .. path
+	end
+end
+
 local function ensure_treesitter_compiler_env()
 	if vim.env.CC and vim.env.CC ~= "" then
 		return
@@ -83,13 +101,18 @@ return {
 		"nvim-treesitter/nvim-treesitter",
 		branch = "main",
 		lazy = false,
-		init = ensure_treesitter_compiler_env,
+		init = function()
+			ensure_treesitter_compiler_env()
+			ensure_treesitter_install_env()
+		end,
 		build = function()
 			ensure_treesitter_compiler_env()
+			ensure_treesitter_install_env()
 			vim.cmd("TSUpdate")
 		end,
 		config = function()
 			ensure_treesitter_compiler_env()
+			ensure_treesitter_install_env()
 			require("nvim-treesitter").setup({})
 			require("nvim-treesitter").install(parser_names)
 

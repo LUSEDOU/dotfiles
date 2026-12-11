@@ -21,8 +21,7 @@ local copilot_server = use_binary and { type = "binary" } or { type = "nodejs" }
 
 return {
 	"zbirenbaum/copilot.lua",
-	event = "InsertEnter",
-	cmd = "Copilot",
+	lazy = false,
 	keys = {
 		{
 			"<C-c>",

@@ -11,7 +11,7 @@ end
 config.font = wezterm.font 'MesloLGM Nerd Font'
 -- config.color_scheme = 'Dark Ocean (terminal.sexy)'
 config.color_scheme = 'darkmoss (base16)'
-config.window_background_opacity = 0.8
+-- config.window_background_opacity = 0.8
 config.scrollback_lines = 3000
 config.use_ime = true
 config.window_close_confirmation = 'NeverPrompt'

@@ -19,9 +19,9 @@ return {
 		local ft = {
 			lua = "stylua",
 			cs = "csharpier",
-			sql = "sqlfmt",
+			sql = "sql-formatter",
 			python = "black",
-			-- javascript = { { "prettier", "prettierd" } },
+			javascript = { { "prettier", "prettierd" } },
 			-- yaml = { "yamlls", "prettierd" },
 		}
 

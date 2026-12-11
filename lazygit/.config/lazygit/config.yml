@@ -5,6 +5,11 @@ git:
   pagers:
     - colorArg: always
       pager: delta --dark --paging=never
+  mainBranches: [ dev, develop, main, master, PrdCloud]
+os:
+  edit: 'nvim {{filename}}'
+  editAtLine: 'nvim +{{line}} {{filename}}'
+  editInTerminal: true
 customCommands:
   # Squash
   - key: "s"

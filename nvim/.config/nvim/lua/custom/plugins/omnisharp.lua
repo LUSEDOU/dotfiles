@@ -1,5 +1,6 @@
 return {
   "Hoffs/omnisharp-extended-lsp.nvim",
+  enabled = false,
   ft = { "cs", "cshtml", "razor" },
   config = function()
     local nmap = require 'lusedou.keymaps'.nmap
