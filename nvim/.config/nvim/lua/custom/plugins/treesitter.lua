@@ -46,6 +46,7 @@ end
 local parser_names = {
 	"bash",
 	"c_sharp",
+	"csv",
 	"css",
 	"dart",
 	"go",
@@ -56,6 +57,7 @@ local parser_names = {
 	"markdown",
 	"ocaml",
 	"tsx",
+	"tsv",
 	"typescript",
 	"vim",
 	"vimdoc",

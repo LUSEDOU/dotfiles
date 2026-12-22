@@ -52,7 +52,7 @@ return {
 		local ensure_to_install = flatten(ft)
 
 		require("mason-tool-installer").setup({
-			ensure_to_install = ensure_to_install,
+			ensure_installed = ensure_to_install,
 		})
 
 		local conform = require("conform")

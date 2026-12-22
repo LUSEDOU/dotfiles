@@ -1,1 +1,1 @@
-autocmd BufNewFile,BufRead *.cshtml setf html.cshtml.razor
+autocmd BufNewFile,BufRead *.cshtml setf razor

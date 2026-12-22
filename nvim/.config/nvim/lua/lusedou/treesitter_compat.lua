@@ -1,5 +1,5 @@
 -- Bridges Treesitter @capture highlights to legacy TS* groups, then to built-in syntax groups.
--- Needed for colorschemes (e.g. vim-deus) that never adopted @foo.bar; without this, TS looks flat.
+-- Needed for colorschemes that never adopted @foo.bar; without this, TS looks flat.
 -- Based on https://gist.github.com/jdrouhard/dccbb692e901d5e0a00a3a4c126079c6 (skip with vim.g.skip_ts_default_groups = 1).
 
 local api = vim.api
