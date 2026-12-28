@@ -4,6 +4,8 @@ vim.opt_local.shiftwidth = 2
 vim.opt_local.tabstop = 2
 vim.opt_local.softtabstop = 2
 
+require("lusedou.color").load_theme("rose-pine")
+
 vim.opt_local.makeprg = "dune build"
 vim.opt_local.errorformat = table.concat({
 	[[%EFile "%f"\, line %l\, characters %c-%k:]],
@@ -30,7 +32,7 @@ local function run_overseer_template(name, params)
 		vim.notify("overseer.nvim is not installed; run :Lazy sync", vim.log.levels.WARN)
 		return
 	end
-	overseer.run_template({ name = name, params = params }, function(task)
+	overseer.run_task({ name = name, params = params }, function(task)
 		if task then
 			overseer.open({ enter = false })
 		end
@@ -67,6 +69,40 @@ end, "OCaml: dune build -w (watch / Dune RPC)")
 bmap("<leader>ot", function()
 	run_overseer_template("dune runtest")
 end, "OCaml: dune runtest")
+
+local function current_aoc_day()
+	local stem = vim.fn.expand("%:t:r")
+	local num = stem:match("^day0*(%d+)$")
+	return num or ""
+end
+
+bmap("<leader>o1", function()
+	local default_day = current_aoc_day()
+	local default_input = default_day ~= "" and (default_day .. " 1") or ""
+	vim.ui.input({ prompt = "just test <day> [part]: ", default = default_input }, function(input)
+		if not input then
+			return
+		end
+		local parts = vim.split(vim.trim(input), "%s+", { trimempty = true })
+		run_overseer_template("ocaml test part", { day = parts[1], part = parts[2] })
+	end)
+end, "OCaml: just test <day> [part]")
+
+bmap("<leader>oS", function()
+	local default_day = current_aoc_day()
+	local default_input = default_day ~= "" and (default_day .. " 1") or ""
+	vim.ui.input({ prompt = "just submit <day> <part> [answer]: ", default = default_input }, function(input)
+		if not input or vim.trim(input) == "" then
+			return
+		end
+		local parts = vim.split(vim.trim(input), "%s+", { trimempty = true })
+		if not parts[1] or not parts[2] then
+			vim.notify("Usage: <day> <part> [answer]", vim.log.levels.WARN)
+			return
+		end
+		run_overseer_template("ocaml submit part", { day = parts[1], part = parts[2], answer = parts[3] })
+	end)
+end, "OCaml: just submit <day> <part> [answer]")
 
 bmap("<leader>ox", function()
 	if in_dune_project() then
