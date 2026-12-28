@@ -1,5 +1,5 @@
 return {
-  'iamcco/markdown-preview.nvim',
+  'Gowa2017/markdown-preview.nvim',
   build = 'cd app && yarn install',
   -- dependencies = {
   --     'preservim/vim-markdown',

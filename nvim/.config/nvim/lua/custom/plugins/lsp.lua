@@ -30,46 +30,8 @@ return {
 			local home = vim.env.USERPROFILE
 			prepend_path_dir(vim.fs.joinpath(home, "scoop", "shims"))
 			prepend_path_dir(vim.fs.joinpath(home, ".dotnet", "tools"))
+			prepend_path_dir(vim.fs.joinpath(vim.fn.stdpath("data"), "mason", "bin"))
 		end
-
-		--- OmniSharp: `scoop install omnisharp` (not Mason). Optional full path: `$env:NVIM_OMNISHARP`.
-		local function find_omnisharp_executable()
-			local envp = vim.env.NVIM_OMNISHARP
-			if envp and envp ~= "" then
-				local p = vim.fs.normalize(envp)
-				if vim.uv.fs_stat(p) then
-					return p
-				end
-			end
-			if vim.fn.has("win32") == 1 and vim.env.USERPROFILE then
-				for _, name in ipairs({ "OmniSharp.exe", "omnisharp.exe" }) do
-					local p = vim.fs.joinpath(vim.env.USERPROFILE, "scoop", "shims", name)
-					if vim.uv.fs_stat(p) then
-						return vim.fs.normalize(p)
-					end
-				end
-			end
-			for _, name in ipairs({ "OmniSharp", "omnisharp" }) do
-				local p = vim.fn.exepath(name)
-				if p ~= "" then
-					return p
-				end
-			end
-			return nil
-		end
-
-		local omni_exe = find_omnisharp_executable()
-		local omni_cmd = omni_exe and {
-			omni_exe,
-			"--languageserver",
-			"--hostPID",
-			tostring(vim.fn.getpid()),
-		} or nil
-
-		--- csharp-ls: `dotnet tool install --global csharp-ls`. Set `$env:NVIM_USE_CSHARP_LS=1` to use it
-		--- for `cs` buffers; OmniSharp is then limited to `vb`, `cshtml`, `razor` so two servers do not fight.
-		local use_csharp_ls = vim.env.NVIM_USE_CSHARP_LS == "1"
-		local omni_filetypes = use_csharp_ls and { "vb", "cshtml", "razor" } or { "cs", "vb", "cshtml", "razor" }
 
 		local capabilities = nil
 
@@ -183,29 +145,6 @@ return {
 					return ftype
 				end,
 			},
-			--- OmniSharp: install with `scoop install omnisharp` (see `find_omnisharp_executable` above).
-			omnisharp = vim.tbl_extend("force", {
-				filetypes = omni_filetypes,
-				manual_install = true,
-				flags = {
-					debounce_text_changes = 200,
-				},
-				settings = {
-					MsBuild = {
-						LoadProjectsOnDemand = true,
-					},
-					FormattingOptions = {
-						EnableEditorConfigSupport = true,
-						OrganizeImports = true,
-					},
-					RoslynExtensionsOptions = {
-						EnableDecompilationSupport = false,
-						EnableAnalyzersSupport = false,
-						EnableImportCompletion = true,
-						AnalyzeOpenDocumentsOnly = true,
-					},
-				},
-			}, omni_cmd and { cmd = omni_cmd } or {}),
 			--- TypeScript / JavaScript (Deno projects are skipped by upstream `root_dir` logic).
 			vtsls = {},
 			--- Angular (vscode-ng-language-service); needs `node_modules` with @angular/language-service.
@@ -240,12 +179,6 @@ return {
 			},
 		}
 
-		if use_csharp_ls then
-			servers.csharp_ls = {
-				manual_install = true,
-			}
-		end
-
 		local servers_to_install = vim.tbl_filter(function(key)
 			local t = servers[key]
 			if type(t) == "table" then
@@ -255,23 +188,35 @@ return {
 			end
 		end, vim.tbl_keys(servers))
 
-		require("mason").setup()
+		require("mason").setup({
+			registries = {
+				"github:mason-org/mason-registry",
+				"github:Crashdummyy/mason-registry",
+			},
+		})
 		local ensure_installed = {
 			"stylua",
 			"lua_ls",
 			"vtsls",
-			-- OmniSharp: use `scoop install omnisharp`, not Mason.
-			-- "tailwind-language-server",
+			"csharpier",
 		}
 
 		vim.list_extend(ensure_installed, servers_to_install)
 		require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
 		-- local mason_lspconfig = require("mason-lspconfig")
 
+		-- C# is owned by roslyn.nvim (`roslyn`). Do not auto-enable OmniSharp, csharp-ls, or nvim-lspconfig's roslyn_ls.
+		local skip_mason_lsp = {
+			omnisharp = true,
+			csharp_ls = true,
+			roslyn = true,
+			roslyn_ls = true,
+		}
+
 		local mason_servers = require("mason-lspconfig").get_installed_servers()
 		if mason_servers then
 			for _, server in ipairs(mason_servers) do
-				if not servers[server] then
+				if not servers[server] and not skip_mason_lsp[server] then
 					servers[server] = true
 				end
 			end
@@ -413,6 +358,13 @@ return {
 					"gD",
 					command = vim.lsp.buf.declaration,
 					desc = "view declaration",
+					opts = opts,
+				})
+
+				nmap({
+					"gI",
+					command = vim.lsp.buf.implementation,
+					desc = "view implementation",
 					opts = opts,
 				})
 

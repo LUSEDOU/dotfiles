@@ -1,4 +1,8 @@
 
+-- Windows GUI sessions often leave TERM unset. deus.nvim indexes TERM at load.
+if not vim.env.TERM or vim.env.TERM == "" then
+	vim.env.TERM = "xterm-256color"
+end
 
 -- set encoding=utf-8  " The encoding displayed.
 vim.opt.encoding = "utf-8"

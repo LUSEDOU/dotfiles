@@ -19,7 +19,7 @@ return {
 
 	-- Theme
 	{
-		"ajmwagar/vim-deus",
+		"tandy1229/deus.nvim",
 		priority = 1000,
 		lazy = false,
 		config = function()
@@ -53,10 +53,11 @@ return {
 	{ import = "custom.plugins.colors" },
 	{ import = "custom.plugins.completion" },
 	{ import = "custom.plugins.conform" },
+	{ import = "custom.plugins.csvview" },
 	{ import = "custom.plugins.copilot" },
 	{ import = "custom.plugins.dadbod" },
 	{ import = "custom.plugins.flutter" },
-	{ import = "custom.plugins.fugitive" },
+	{ import = "custom.plugins.git" },
 	{ import = "custom.plugins.fzf-lua" },
 	{ import = "custom.plugins.harpoon" },
 	{ import = "custom.plugins.iron" },
@@ -68,6 +69,7 @@ return {
 	{ import = "custom.plugins.oil" },
 	{ import = "custom.plugins.omnisharp" },
 	{ import = "custom.plugins.rest" },
+	{ import = "custom.plugins.roslyn" },
 	{ import = "custom.plugins.scala" },
 	{ import = "custom.plugins.telescope" },
 	{ import = "custom.plugins.trouble" },
