@@ -2,9 +2,9 @@ gui:
   nerdFontsVersion: "3"
   border: "rounded"
 git:
-  pagers:
+  diffRenderers:
     - colorArg: always
-      pager: delta --dark --paging=never
+      command: delta --dark --paging=never
 customCommands:
   # Squash
   - key: "s"
